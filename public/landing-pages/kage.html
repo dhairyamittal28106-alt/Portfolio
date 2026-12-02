@@ -352,6 +352,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 }
 .glow--flame::before{ animation-name:glow-flame; }
 .glow--flame{ animation-duration:var(--gt2); }
+
 @media (prefers-reduced-motion:reduce){
   .glow, .glow::before{ animation:none; }
 }
@@ -690,7 +691,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
    its own, since every stage it holds is position:fixed to the viewport */
 #fg-sky{
   position:fixed; left:0; top:0; width:0; height:0;
-  z-index:52; pointer-events:none;
+  z-index:9; pointer-events:none;
 }
 .sec > *:not(.fg), .foot > *:not(.fg){ position:relative; z-index:2; }
 .fg-el{ position:absolute; display:block; opacity:0; }
@@ -807,6 +808,7 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   [data-fg="foot"] .fg-bush  { left:-12%;  bottom:-26px; width:min(68vw,340px); }
   [data-fg="foot"] .fg-grass { right:-12%; bottom:-30px; width:min(74vw,380px); }
 }
+
 @media (prefers-reduced-motion:reduce){
   .fg-el--sway > img{ animation:none; }
   .fg.fg-retiring .fg-el{ transition:none !important; filter:none !important; }
@@ -881,6 +883,28 @@ body[data-layout-footer="b"] .foot-base span:last-child{ text-align:right; }
   body[data-layout-hero="b"] .chip p{ max-width:none; }
 }
 
+
+/* Keep foreground artwork between the WebGL scene and readable content. */
+@media (max-width:820px){
+  body[data-layout-hero="b"] .hero-side{ display:none; }
+}
+
+/* Keep contact copy horizontal and clear of the foreground artwork. */
+body[data-layout-closing="b"] .fin{
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  gap:clamp(18px,2.5vh,30px); text-align:left;
+}
+body[data-layout-closing="b"] .fin .eyebrow,
+body[data-layout-closing="b"] .fin h2,
+body[data-layout-closing="b"] .fin p,
+body[data-layout-closing="b"] .fin .cta{
+  grid-column:auto; grid-row:auto; align-self:auto; justify-self:auto; margin:0;
+}
+body[data-layout-closing="b"] .fin h2{
+  max-width:min(100%,12ch); writing-mode:horizontal-tb;
+  font-size:clamp(42px,6vw,88px); line-height:1.02;
+}
+body[data-layout-closing="b"] .fin p{ max-width:56ch; }
 @media (prefers-reduced-motion:reduce){
   *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   [data-rv]{ opacity:1 !important; transform:none !important; }
@@ -2257,9 +2281,9 @@ const vpH = () => document.documentElement.clientHeight || innerHeight;
 let renderer, scene, camera, maxAniso = 1;
 const HI = qs('q', COARSE ? 'low' : 'high');
 const LOW = HI === 'low';
-const WANT_POST    = qs('post', '1') !== '0';
+const WANT_POST    = qs('post', LOW ? '0' : '1') !== '0';
 const WANT_SHADOW  = qs('shadow', LOW ? '0' : '1') !== '0';
-const DPR_CAP      = qn('dpr', LOW ? 1.4 : 1.8);
+const DPR_CAP      = qn('dpr', LOW ? 1.2 : 1.8);
 /* the renderer trades resolution for frame rate on its own — the scene is
    fill-bound (five big alpha-blended veils plus a bloom chain), so pixels
    are the only knob worth turning on unknown hardware */
