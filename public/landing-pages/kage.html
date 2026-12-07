@@ -250,8 +250,10 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 /* — chapter II: pathways cards */
 .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1.4vw,22px); align-items:start; }
 .card{ position:relative; cursor:pointer; }
-.card-meta a{color:var(--bone-dim);text-decoration:none;transition:color .25s ease}
+.card-meta a{position:relative;z-index:3;display:inline-flex;align-items:center;min-height:36px;
+  padding:0 8px;margin:0 -8px;color:var(--bone-dim);text-decoration:none;transition:color .25s ease}
 .card-meta a:hover{color:var(--bone)}
+.card-meta a:focus-visible,.card-hit:focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 .card:nth-child(1){ transform:translateY(0); }
 .card:nth-child(2){ transform:translateY(clamp(26px,5vw,74px)); }
 .card:nth-child(3){ transform:translateY(clamp(52px,10vw,148px)); }
@@ -263,6 +265,7 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
   outline:1px solid var(--line-soft); outline-offset:-1px;
   transition:outline-color .5s var(--ease);
 }
+.card-hit{position:absolute;inset:0;z-index:3;display:block;border-radius:inherit}
 .card:hover .card-fr{ outline-color:rgba(223,231,224,.30); }
 .card:nth-child(1) .card-fr{
   background:
@@ -1014,6 +1017,7 @@ body[data-layout-closing="b"] .fin p{ max-width:56ch; }
   <div class="cards" id="cards">
     <article class="card" data-rv="up" data-view="0" data-cursor>
       <div class="card-fr" data-frame>
+        <a class="card-hit" href="https://fileshareonline.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open FileShareOnline"></a>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#e9e1d4" stroke-width="1.3"/></svg></span>
         <i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
         <div class="card-lab"><b>FileShareOnline</b><span class="jp">01</span></div>
@@ -1022,6 +1026,7 @@ body[data-layout-closing="b"] .fin p{ max-width:56ch; }
     </article>
     <article class="card" data-rv="up" data-view="1" data-cursor>
       <div class="card-fr" data-frame>
+        <a class="card-hit" href="https://github.com/dhairyamittal28106-alt/ETryRoom" target="_blank" rel="noopener noreferrer" aria-label="Open ETryRoom on GitHub"></a>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#e9e1d4" stroke-width="1.3"/></svg></span>
         <i class="glow glow--flame" style="--gx:70.5%; --gy:47.2%; --gr:14%; --gt:3.7s; --gt2:5.3s; --gc1:rgba(255,198,124,.62); --gc2:rgba(226,118,40,.30)"></i>
         <div class="card-lab"><b>ETryRoom</b><span class="jp">02</span></div>
@@ -1030,6 +1035,7 @@ body[data-layout-closing="b"] .fin p{ max-width:56ch; }
     </article>
     <article class="card" data-rv="up" data-view="2" data-cursor>
       <div class="card-fr" data-frame>
+        <a class="card-hit" href="https://github.com/dhairyamittal28106-alt?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="Browse all GitHub repositories"></a>
                 <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#e9e1d4" stroke-width="1.3"/></svg></span>
         <i class="glow" style="--gx:48.0%; --gy:16.8%; --gr:20%; --gt:7.3s; --gt2:11.2s; --gc1:rgba(255,138,104,.52); --gc2:rgba(208,54,36,.24)"></i>
         <div class="card-lab"><b>More on GitHub</b><span class="jp">↗</span></div>
